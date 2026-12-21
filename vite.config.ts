@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 // The frontend talks to the Express API under /api/v1. In development Vite proxies
 // /api to the backend on :4000; in production serve the built dist/ behind the same origin.
 export default defineConfig({
+  base: process.env.BASE_PATH || '/',
   plugins: [react()],
   server: {
     port: 5173,
