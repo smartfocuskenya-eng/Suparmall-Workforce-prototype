@@ -1,30 +1,37 @@
 ﻿# Suparmall Workforce Prototype
 
-Frontend prototype for **Suparmall Workforce OS** (Suparmall-branded workforce operations console).
+Frontend prototype for **Suparmall Workforce OS** — a Suparmall-branded workforce operations console.
 
-## What this is
-- React + Vite + TypeScript frontend demo/prototype.
-- Suparmall branding (indigo/terra/green), responsive login and dashboard UI.
-- Built to connect to the Suparmall Workforce OS API (/api/v1).
+## What's included
+- React + Vite + TypeScript frontend demo/prototype
+- Suparmall branding (indigo / terra / emerald green)
+- Responsive login and workforce console UI (desktop + mobile)
+- Built to connect to the Suparmall Workforce OS API (`/api/v1`)
 
 ## Run locally
-`ash
+```bash
 npm install
 npm run dev
-`
+```
 
-For a production build:
-`ash
+## Build
+```bash
 npm run build
 npm run preview
-`
+```
 
-## API connection
-Set the API base URL in .env:
-`env
+## Environment
+Create a `.env` file:
+```env
 VITE_API_BASE_URL=http://localhost:4000/api/v1
-`
+```
+
+## Deploy (Vercel)
+- Framework preset: **Vite**
+- Build command: `npm run build`
+- Output directory: `dist`
+- Add env var `VITE_API_BASE_URL` pointing to your backend API.
+- `vercel.json` is included for SPA route rewrites.
 
 ## Notes
-- This repository is the **prototype/frontend demo**.
-- The full operating system (frontend + backend) is maintained in the main operating-system repository.
+This repository is the **prototype/frontend demo**. The full operating system (frontend + backend) is in the main operating-system repository.
