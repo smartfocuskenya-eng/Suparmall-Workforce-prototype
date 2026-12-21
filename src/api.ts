@@ -2,7 +2,10 @@
 // Keeps the access token in memory-backed localStorage, refreshes it once on 401 and
 // raises a typed ApiError carrying the backend's stable error codes.
 
-const BASE = '/api/v1';
+import { mockRequest } from './demo';
+
+const BASE = (import.meta as any).env?.VITE_API_BASE_URL || '/api/v1';
+const DEMO = ((import.meta as any).env?.VITE_DEMO_MODE ?? 'true') !== 'false';
 const ACCESS_KEY = 'swos.access';
 const REFRESH_KEY = 'swos.refresh';
 
@@ -77,6 +80,7 @@ export interface RequestOptions {
 }
 
 export async function request<T = any>(path: string, opts: RequestOptions = {}): Promise<T> {
+  if (DEMO) return mockRequest<T>(path, opts as any);
   const { method = 'GET', body, auth = true, retry = true, signal } = opts;
   const headers: Record<string, string> = { accept: 'application/json' };
   if (body !== undefined) headers['content-type'] = 'application/json';
