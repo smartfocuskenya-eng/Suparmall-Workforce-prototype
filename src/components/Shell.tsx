@@ -38,6 +38,8 @@ export interface ShellOutletContext {
   refreshNotifications: () => Promise<void>;
 }
 
+const LOGO_SRC = `${import.meta.env.BASE_URL}logo.webp`;
+
 export default function Shell() {
   const { user, logout, theme, toggleTheme } = useAuth();
   const location = useLocation();
@@ -148,7 +150,7 @@ export default function Shell() {
       <aside className={`sidebar${sidebarOpen ? ' open' : ''}`} aria-label="Main navigation">
         <Link to="/dashboard" className="brand">
           <span className="brand-mark" style={{ background: '#fff', padding: 4, overflow: 'hidden' }}>
-            <img src="/logo.webp" alt="Suparmall" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+            <img src={LOGO_SRC} alt="Suparmall" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
           </span>
           <span className="brand-text">
             <span className="brand-name">Suparmall</span>

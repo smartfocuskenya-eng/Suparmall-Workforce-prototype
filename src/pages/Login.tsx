@@ -6,6 +6,8 @@ import { errorMessage, ApiError } from '../api';
 import { Icon } from '../icons';
 import { Banner, Button, Field, Input } from '../ui';
 
+const LOGO_SRC = `${import.meta.env.BASE_URL}logo.webp`;
+
 export default function Login() {
   const { login, verifyMfa, user } = useAuth();
   const navigate = useNavigate();
@@ -65,7 +67,7 @@ export default function Login() {
       <section className="login-brand">
         <div className="lb-brand">
           <span className="brand-mark" style={{ background: '#fff', padding: 4, overflow: 'hidden' }}>
-            <img src="/logo.webp" alt="Suparmall" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+            <img src={LOGO_SRC} alt="Suparmall" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
           </span>
           <span>Suparmall <span style={{ opacity: 0.72, fontWeight: 550 }}>Workforce OS</span></span>
         </div>
@@ -98,7 +100,7 @@ export default function Login() {
             {!mfa ? (
               <>
                 <div className="lc-head">
-                  <img src="/logo.webp" alt="Suparmall" className="lc-logo" />
+                  <img src={LOGO_SRC} alt="Suparmall" className="lc-logo" />
                   <div>
                     <div className="lc-eyebrow">Suparmall Workforce OS</div>
                     <h2>Sign in to your workspace</h2>
@@ -143,7 +145,7 @@ export default function Login() {
             ) : (
               <>
                 <div className="lc-head">
-                  <img src="/logo.webp" alt="Suparmall" className="lc-logo" />
+                  <img src={LOGO_SRC} alt="Suparmall" className="lc-logo" />
                   <div>
                     <div className="lc-eyebrow">Secure verification</div>
                     <h2>Verify it’s you</h2>
@@ -175,7 +177,7 @@ export default function Login() {
 
           <footer className="login-footer">
             <div className="login-footer-top">
-              <span className="login-footer-brand"><img src="/logo.webp" alt="" /> <b>Suparmall</b> Workforce OS</span>
+              <span className="login-footer-brand"><img src={LOGO_SRC} alt="" /> <b>Suparmall</b> Workforce OS</span>
               <span className="login-footer-sep" aria-hidden="true">•</span>
               <span>Secure workforce operations</span>
               <span className="login-footer-sep" aria-hidden="true">•</span>
