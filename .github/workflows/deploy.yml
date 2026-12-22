@@ -29,6 +29,13 @@ jobs:
           BASE_PATH: /Suparmall-Workforce-prototype/
           VITE_DEMO_MODE: 'true'
       - run: cp dist/index.html dist/404.html
+      # Give every top-level route a real folder so direct loads return 200
+      # instead of GitHub Pages' 404 status (SPA fallback still covers deep links).
+      - run: |
+          for r in login dashboard employees departments projects tasks calendar attendance leave timesheets daily-reports field-ops approvals comms notifications reports agent admin audit account; do
+            mkdir -p "dist/$r"
+            cp dist/index.html "dist/$r/index.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
